@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Fury Pens</title>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+
+<body style="background:black;color:white;font-family:sans-serif;text-align:center;">
+
+<h1 style="color:gold;">FURY PENS</h1>
+
+<p id="user">Guest</p>
+<button onclick="signup()">Sign Up</button>
+<button onclick="login()">Login</button>
+
+<h2>Products</h2>
+
+<p>Fury Elite - ₹999</p>
+<button onclick="addToCart(999)">Add</button>
+
+<p>Carbon Series - ₹1499</p>
+<button onclick="addToCart(1499)">Add</button>
+
+<p>Gold Signature - ₹2499</p>
+<button onclick="addToCart(2499)">Add</button>
+
+<br><br>
+Cart: <span id="count">0</span>
+
+<br><br>
+<button onclick="checkout()">Checkout</button>
+
+<script>
+let cart = [];
+
+function addToCart(price){
+cart.push(price);
+document.getElementById("count").innerText = cart.length;
+}
+
+function checkout(){
+let total = cart.reduce((a,b)=>a+b,0);
+
+var options = {
+"key":"YOUR_RAZORPAY_KEY",
+"amount":total*100,
+"currency":"INR",
+"name":"Fury Pens",
+"handler":function(){alert("Payment Success")}
+};
+
+var rzp = new Razorpay(options);
+rzp.open();
+}
+
+// SIMPLE LOGIN (FAKE DEMO)
+function signup(){
+let email = prompt("Enter Email");
+document.getElementById("user").innerText = email;
+alert("Signed up!");
+}
+
+function login(){
+let email = prompt("Enter Email");
+document.getElementById("user").innerText = email;
+alert("Logged in!");
+}
+</script>
+
+</body>
+</html>
